@@ -16,7 +16,7 @@ were submitted to the **MITRE CVE Program on 2026-08-09** (lead finding: request
 ### Responsible-disclosure notice
 
 Full technical advisories and proof-of-concept exploits are **withheld until approximately
-2026-11-08** to allow remediation and vendor coordination. They are available to the affected
+2026-12-08** to allow remediation and vendor coordination. They are available to the affected
 maintainers and to CVE Numbering Authorities on request (office@secints.com).
 
 ## Findings (summary)
@@ -24,11 +24,11 @@ maintainers and to CVE Numbering Authorities on request (office@secints.com).
 | # | Package | Ecosystem | Class | Severity (CVSS 3.1) | Status |
 |---|---------|-----------|-------|---------------------|--------|
 | 1 | *name withheld* (maintained, ~20k downloads/week) | npm | OS command injection / RCE (CWE-78) | 9.8 Critical | Reported to MITRE (req. 2085959); vendor notification via pull request in progress; name + advisory on disclosure date |
-| 2 | pdf-merge | npm | OS command injection / RCE (CWE-78) | 9.8 Critical | Reported to MITRE; upstream repo deleted / unmaintained, **users should migrate away**; advisory 2026-11-08 |
-| 3 | httpserver | PyPI | Path traversal (CWE-22) | 7.5 High | Reported to MITRE; unmaintained; advisory 2026-11-08 |
-| 4 | filed-server | npm | Path traversal (CWE-22) | 7.5 High | Reported to MITRE; unmaintained; advisory 2026-11-08 |
-| 5 | where-in-json | npm | SQL injection (CWE-89) | 7.5 High | Reported to MITRE; advisory 2026-11-08 |
-| 6 | smart-merge | npm | Prototype pollution (CWE-1321) | 7.3 High | Reported to MITRE; unmaintained (last release 2016); advisory 2026-11-08 |
+| 2 | pdf-merge | npm | OS command injection / RCE (CWE-78) | 9.8 Critical | Reported to MITRE; upstream repo deleted / unmaintained, **users should migrate away**; advisory 2026-12-08 |
+| 3 | httpserver | PyPI | Path traversal (CWE-22) | 7.5 High | Reported to MITRE; unmaintained; advisory 2026-12-08 |
+| 4 | filed-server | npm | Path traversal (CWE-22) | 7.5 High | Reported to MITRE; unmaintained; advisory 2026-12-08 |
+| 5 | where-in-json | npm | SQL injection (CWE-89) | 7.5 High | Reported to MITRE; advisory 2026-12-08 |
+| 6 | smart-merge | npm | Prototype pollution (CWE-1321) | 7.3 High | Reported to MITRE; unmaintained (last release 2016); advisory 2026-12-08 |
 
 ## Remediation (high-level, safe to publish now)
 
