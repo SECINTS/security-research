@@ -28,6 +28,12 @@ None of the disclosed packages had a fix or a maintainer response by the 2026-11
 Proof-of-concept code is not published; it is available to CVE Numbering Authorities and to the
 affected maintainers on request (office@secints.com).
 
+## Publications
+
+| Date | Title |
+|------|-------|
+| 2026-12 | [Legacy Bitcoin Faucets in 2026: A Liveness Study of 2,475 Domains](publications/2026-legacy-bitcoin-faucets/) |
+
 ## Methodology and ethics
 
 All testing was performed locally against the researcher's own installations. No third-party or
