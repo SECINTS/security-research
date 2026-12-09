@@ -1,49 +1,47 @@
-# SECINTS-2026-001: OS command injection in @shelf/aws-lambda-libreoffice (npm)
+# SECINTS-2026-001: Usage note for @shelf/aws-lambda-libreoffice (npm): arguments are passed to a shell
+
+> **Status (2026-12-09): no vulnerability, no CVE.** The MITRE CVE Program declined to assign a CVE.
+> Its position: `convertTo` is not documented as accepting untrusted input, so sanitising the
+> arguments is the caller's responsibility. The use of a shell had already been discussed in
+> [issue #114](https://github.com/shelfio/aws-lambda-libreoffice/issues/114), where the author
+> recommended sanitising file names on the caller side. An earlier version of this page described the
+> behaviour as a critical vulnerability; that classification was wrong and has been withdrawn.
+> This page is kept as a note for developers who use the package.
 
 | | |
 |---|---|
 | **Package** | [@shelf/aws-lambda-libreoffice](https://www.npmjs.com/package/@shelf/aws-lambda-libreoffice) (npm) |
-| **Affected versions** | <= 8.0.5 (latest at time of disclosure) |
-| **Fixed version** | none at time of disclosure |
-| **Weakness** | CWE-78: Improper Neutralization of Special Elements used in an OS Command |
-| **Severity** | Critical, CVSS 3.1 9.8 (`AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`) |
-| **CVE** | requested from the MITRE CVE Program (request 2085959) |
-| **Reporter** | SECINTS (office@secints.com) |
+| **Versions** | all versions up to and including 8.0.5 |
+| **Classification** | usage note; relevant to CWE-78 only in applications that pass untrusted data |
+| **Severity** | not rated (depends entirely on the calling application) |
+| **CVE** | declined by MITRE (request 2085959) |
+| **Author** | SECINTS (office@secints.com) |
 
-## Description
+## What developers should know
 
-The exported function `convertTo(filename, format)` in `src/convert.ts` builds a command string for
-LibreOffice by string interpolation and runs it through `child_process.exec`, which passes it to a
-shell. The `format` argument is inserted without quoting, and `filename` is inserted inside single
-quotes without escaping. The cleanup step also passes `filename` to a shell (`rm '/tmp/...'`).
-Shell metacharacters in either argument are therefore interpreted by the shell.
+`convertTo(filename, format)` builds a command line for LibreOffice and runs it through
+`child_process.exec`, i.e. through a shell. Neither argument is escaped by the package. If an
+application passes values that an outside party can influence, for example the original name of an
+uploaded file or an output format taken from a request, shell metacharacters in those values are
+executed by the shell.
 
-## Impact
+## Recommendations for applications
 
-An application that passes an attacker-influenced output format or input filename to `convertTo`
-(for example a Lambda handler that takes them from the event payload or keeps the uploaded file
-name) allows execution of arbitrary operating system commands in the Lambda environment, including
-access to its credentials and IAM role.
+- Allowlist the output format (for example `/^[a-z0-9]+$/`).
+- Generate the file name yourself instead of keeping an uploaded name, or sanitise it, for example
+  with [filenamify](https://github.com/sindresorhus/filenamify) as suggested by the author in issue #114.
+- Never pass values from an event payload or request directly to `convertTo`.
 
-## Remediation
+## Suggestion to the maintainers
 
-No fixed version is available. Until one is released:
-- Never pass untrusted data as `format` or `filename`. Allowlist `format` (for example
-  `/^[a-z0-9]+$/`) and generate the file name yourself.
-- A fix in the package needs to call LibreOffice through `execFile` or `spawn` with an argument
-  array instead of a shell string, and to delete the temporary file with `fs.unlink`.
+Calling LibreOffice through `execFile` or `spawn` with an argument array instead of a shell string,
+and deleting the temporary file with `fs.unlink`, would remove this hazard for all callers.
 
 ## Timeline
 
-- 2026-06-27: Discovered and verified by SECINTS
+- 2026-06-27: Behaviour identified by SECINTS
 - 2026-08-09: CVE requested from the MITRE CVE Program (request 2085959)
-- 2026-10-25: Follow-up with MITRE
-- 2026-11-08: Vendor notified by email (author and security contact), with a disclosure date of
-  2026-12-08
-- 2026-12-08: No response or fix; public disclosure
-
-A proof of concept is available to the vendor and to CVE Numbering Authorities on request.
-
-## Credit
-
-Discovered and reported by SECINTS.
+- 2026-11-08: Vendor informed by email
+- 2026-12-08: Published as a vulnerability advisory
+- 2026-12-09: CVE declined by MITRE (caller responsibility, see issue #114); page reclassified as a
+  usage note
